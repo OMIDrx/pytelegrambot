@@ -4,9 +4,9 @@ from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 bot = telebot.TeleBot(base.TOKEN)
 print('bot started')
-# -------------------------
-# /start command
-# -------------------------
+
+# start command
+
 @bot.message_handler(commands=['media'])
 def start(message):
     markup = InlineKeyboardMarkup()
@@ -22,16 +22,15 @@ def start(message):
         reply_markup=markup
     )
 
-# -------------------------
+
 # Callback handler
-# -------------------------
+
 @bot.callback_query_handler(func=lambda call: True)
 def callback_handler(call):
 
     bot.answer_callback_query(call.id)
 
     img_path = []
-    # ارسال عکس
     if call.data == "photo":
     
         bot.send_photo(
@@ -40,7 +39,6 @@ def callback_handler(call):
         caption="📷 این یک عکس نمونه است"
             )
 
-    # ارسال ویدیو
     elif call.data == "video":
         bot.send_video(
             call.message.chat.id,
@@ -48,7 +46,6 @@ def callback_handler(call):
             caption="🎥 این یک ویدیو نمونه است"
         )
 
-# -------------------------
 # run bot
-# -------------------------
+
 bot.polling()
